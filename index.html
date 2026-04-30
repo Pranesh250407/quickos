@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QuickOps | Motion-Driven Operations</title>
+    <meta
+      name="description"
+      content="QuickOps crafts high-performance operational systems with cinematic design, real-time insight, and transformative execution."
+    />
+    <script>
+      (function () {
+        const savedTheme = localStorage.getItem("quickops-theme");
+        const theme = savedTheme === "dark" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              ink: "#09152f",
+              mist: "#edf4ff",
+              electric: "#244fbe",
+              flare: "#f68b1f",
+              sun: "#ffd08a",
+              ocean: "#5f86e8"
+            },
+            fontFamily: {
+              display: ["DM Sans", "Arial", "sans-serif"],
+              body: ["Manrope", "Arial", "sans-serif"]
+            },
+            boxShadow: {
+              glow: "0 24px 80px rgba(36, 79, 190, 0.18)"
+            }
+          }
+        }
+      };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="antialiased">
+    <div class="page-shell">
+      <div class="ambient ambient-one"></div>
+      <div class="ambient ambient-two"></div>
+      <div class="grid-overlay"></div>
+      <div class="cursor-glow"></div>
+
+      <header class="site-header fixed inset-x-0 top-0 z-50">
+        <div
+          class="header-bar mx-auto flex max-w-7xl items-center justify-between gap-4 rounded-full px-4 py-4 backdrop-blur-xl md:mt-6 md:px-7"
+        >
+          <a href="#top" class="brand-link flex items-center">
+            <img
+              src="./assets/quickops-logo.png"
+              alt="QuickOps logo"
+              class="brand-logo"
+            />
+          </a>
+          <nav class="desktop-nav hidden items-center gap-6 text-sm md:flex">
+            <a class="nav-link" href="#hero">Hero</a>
+            <a class="nav-link" href="#why-us">Why Us</a>
+            <a class="nav-link" href="#services">Services</a>
+            <a class="nav-link" href="#clients">Clients</a>
+            <a class="nav-link" href="#case-studies">Case Studies</a>
+            <a class="nav-link" href="#testimonials">Testimonials</a>
+          </nav>
+          <div class="flex items-center gap-2 md:gap-3">
+            <div class="theme-switcher" aria-label="Theme switcher" role="group">
+              <button
+                type="button"
+                class="theme-toggle theme-option magnetic"
+                data-theme-target="light"
+                aria-label="Switch to light mode"
+                aria-pressed="true"
+              >
+                <span class="theme-icon sun-icon" aria-hidden="true">&#9728;</span>
+              </button>
+              <button
+                type="button"
+                class="theme-toggle theme-option magnetic"
+                data-theme-target="dark"
+                aria-label="Switch to dark mode"
+                aria-pressed="false"
+              >
+                <span class="theme-icon moon-icon" aria-hidden="true">&#9790;</span>
+              </button>
+            </div>
+            <a
+              href="#footer"
+              class="header-cta magnetic hidden rounded-full px-5 py-2 text-sm font-semibold transition md:inline-flex"
+              >Start the Shift</a
+            >
+            <button
+              type="button"
+              class="mobile-menu-button inline-flex items-center justify-center rounded-full border border-white/10 px-3 py-2 text-sm font-semibold text-current md:hidden"
+              aria-expanded="false"
+              aria-controls="mobile-menu"
+            >
+              Menu
+            </button>
+          </div>
+        </div>
+        <div
+          id="mobile-menu"
+          class="mobile-menu mx-auto mt-3 hidden max-w-7xl rounded-[1.6rem] border border-white/10 bg-white/[0.9] p-4 shadow-2xl backdrop-blur-xl md:hidden"
+        >
+          <nav class="flex flex-col gap-2 text-sm">
+            <a class="mobile-link" href="#hero">Hero</a>
+            <a class="mobile-link" href="#why-us">Why Choose Us</a>
+            <a class="mobile-link" href="#services">Our Services</a>
+            <a class="mobile-link" href="#clients">Clients</a>
+            <a class="mobile-link" href="#case-studies">Case Studies</a>
+            <a class="mobile-link" href="#testimonials">Testimonials</a>
+            <a class="mobile-link mobile-link-cta" href="#footer">Start the Shift</a>
+          </nav>
+        </div>
+      </header>
+
+      <main id="top">
+        <section
+          id="hero"
+          class="relative overflow-hidden px-5 pb-12 pt-24 md:px-8 md:pb-16 md:pt-32"
+        >
+          <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+            <div class="hero-copy">
+              <p
+                class="hero-kicker mb-5 inline-flex items-center gap-3 rounded-full px-4 py-2 text-xs uppercase tracking-[0.28em]"
+              >
+                <span class="h-2 w-2 rounded-full bg-electric"></span>
+                Velocity for modern teams
+              </p>
+              <h1
+                class="hero-title max-w-4xl font-display font-semibold leading-[0.95]"
+              >
+                Build operational systems that feel alive, precise, and impossible to ignore.
+              </h1>
+              <p class="hero-text mt-6 max-w-2xl text-lg leading-8 md:text-xl">
+                QuickOps turns fragmented workflows into animated, insight-rich experiences. We
+                fuse strategy, automation, and storytelling so your operations become a growth
+                engine people can feel.
+              </p>
+              <div class="hero-actions mt-8 flex flex-col gap-4 sm:flex-row">
+                <a
+                  href="#case-studies"
+                  class="hero-primary magnetic rounded-full px-7 py-4 text-center text-sm font-semibold transition hover:scale-[1.02]"
+                  >See transformation</a
+                >
+                <a
+                  href="#testimonials"
+                  class="hero-secondary magnetic rounded-full px-7 py-4 text-center text-sm font-semibold transition"
+                  >Hear the momentum</a
+                >
+              </div>
+            </div>
+
+            <div class="hero-visual relative">
+              <div class="hero-panel hero-stage">
+                <div class="panel-top">
+                  <span class="eyebrow">Operations Overview</span>
+                  <span class="pill">Live</span>
+                </div>
+                <div class="hero-stage-grid mt-8">
+                  <div class="hero-media-stage">
+                    <div class="hero-slider">
+                      <figure class="hero-slide is-active">
+                        <img
+                          src="https://images.unsplash.com/photo-1758873269035-aae0e1fd3422?auto=format&fit=crop&fm=jpg&q=80&w=1400"
+                          alt="Team collaborating around a whiteboard in a modern office"
+                        />
+                        <figcaption class="hero-slide-caption">
+                          <span class="label">Strategy sessions</span>
+                          <strong>Visual thinking that gets teams aligned quickly.</strong>
+                        </figcaption>
+                      </figure>
+                      <figure class="hero-slide">
+                        <img
+                          src="https://images.unsplash.com/photo-1758873268705-bb756c95f26a?auto=format&fit=crop&fm=jpg&q=80&w=1400"
+                          alt="Colleagues collaborating at a modern office desk"
+                        />
+                        <figcaption class="hero-slide-caption">
+                          <span class="label">Daily collaboration</span>
+                          <strong>Cleaner communication and faster decision-making in motion.</strong>
+                        </figcaption>
+                      </figure>
+                      <figure class="hero-slide">
+                        <img
+                          src="https://images.unsplash.com/photo-1774600134168-b9ebd714e4e1?auto=format&fit=crop&fm=jpg&q=80&w=1400"
+                          alt="Team reviewing work together in a bright office"
+                        />
+                        <figcaption class="hero-slide-caption">
+                          <span class="label">Operational clarity</span>
+                          <strong>Systems that help people focus on progress instead of chaos.</strong>
+                        </figcaption>
+                      </figure>
+                    </div>
+                    <div class="hero-slider-controls" aria-label="Hero image slider controls">
+                      <button type="button" class="hero-slider-dot is-active" data-hero-slide="0" aria-label="Show hero image 1"></button>
+                      <button type="button" class="hero-slider-dot" data-hero-slide="1" aria-label="Show hero image 2"></button>
+                      <button type="button" class="hero-slider-dot" data-hero-slide="2" aria-label="Show hero image 3"></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="why-us" class="section-wrap px-5 py-12 md:px-8 md:py-16">
+          <div class="why-us-shell mx-auto max-w-7xl">
+            <div class="section-heading max-w-3xl">
+              <p class="section-kicker">Why Choose Us</p>
+              <h2 class="section-title">We blend operational rigor with a cinematic product feel.</h2>
+              <p class="why-us-copy mt-5 max-w-2xl text-base leading-7">
+                QuickOps is built for teams that want operational clarity, stronger execution,
+                and a customer-facing experience that feels polished at every touchpoint.
+              </p>
+            </div>
+            <div class="why-us-layout mt-8 gap-6 lg:grid lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
+              <div class="why-us-visual">
+                <img
+                  src="https://images.unsplash.com/photo-1758518730083-4c12527b6742?auto=format&fit=crop&fm=jpg&q=80&w=1400"
+                  alt="Business professionals collaborating in a modern office meeting"
+                />
+              </div>
+              <div class="why-us-grid grid gap-6 md:grid-cols-2">
+                <article class="feature-card">
+                  <div class="feature-top">
+                    <span class="feature-index">01</span>
+                    <span class="feature-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M4.75 12h14.5" />
+                        <path d="M12 4.75 19.25 12 12 19.25 4.75 12 12 4.75Z" />
+                      </svg>
+                    </span>
+                  </div>
+                  <div class="feature-visual">
+                    <img
+                      src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&fm=jpg&q=80&w=1200"
+                      alt="Team reviewing priorities on a project board"
+                      loading="lazy"
+                    />
+                  </div>
+                  <h3>Clarity first</h3>
+                  <p>We design signal-rich systems so teams see what matters without dashboard fatigue.</p>
+                  <ul class="feature-points">
+                    <li>Cleaner priorities</li>
+                    <li>Less reporting noise</li>
+                  </ul>
+                </article>
+                <article class="feature-card">
+                  <div class="feature-top">
+                    <span class="feature-index">02</span>
+                    <span class="feature-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M5 17.25c3.4 0 4.6-10.5 8-10.5 2.2 0 2.85 3 6 3" />
+                        <path d="M13.75 6.75H19V12" />
+                      </svg>
+                    </span>
+                  </div>
+                  <div class="feature-visual">
+                    <img
+                      src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&fm=jpg&q=80&w=1200"
+                      alt="Colleagues collaborating around a conference table"
+                      loading="lazy"
+                    />
+                  </div>
+                  <h3>Motion-led UX</h3>
+                  <p>Animation is used with purpose to guide attention, explain state, and reward action.</p>
+                  <ul class="feature-points">
+                    <li>Better user guidance</li>
+                    <li>More intuitive feedback</li>
+                  </ul>
+                </article>
+                <article class="feature-card">
+                  <div class="feature-top">
+                    <span class="feature-index">03</span>
+                    <span class="feature-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M5 8.25 12 4.75l7 3.5-7 3.5-7-3.5Z" />
+                        <path d="M5 12 12 15.5 19 12" />
+                        <path d="M5 15.75 12 19.25l7-3.5" />
+                      </svg>
+                    </span>
+                  </div>
+                  <div class="feature-visual">
+                    <img
+                      src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&fm=jpg&q=80&w=1200"
+                      alt="Operations team working together in front of multiple screens"
+                      loading="lazy"
+                    />
+                  </div>
+                  <h3>Execution depth</h3>
+                  <p>From workflows to messaging, we connect strategy and implementation tightly.</p>
+                  <ul class="feature-points">
+                    <li>Strategy with delivery</li>
+                    <li>Aligned handoffs</li>
+                  </ul>
+                </article>
+                <article class="feature-card">
+                  <div class="feature-top">
+                    <span class="feature-index">04</span>
+                    <span class="feature-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M6 18V11.5" />
+                        <path d="M12 18V7.5" />
+                        <path d="M18 18V4.75" />
+                        <path d="M4.75 18.25h14.5" />
+                      </svg>
+                    </span>
+                  </div>
+                  <div class="feature-visual">
+                    <img
+                      src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&fm=jpg&q=80&w=1200"
+                      alt="Growing team collaborating in an open office"
+                      loading="lazy"
+                    />
+                  </div>
+                  <h3>Scalable ops</h3>
+                  <p>Systems stay elegant as your clients, teams, and demands compound over time.</p>
+                  <ul class="feature-points">
+                    <li>Flexible foundations</li>
+                    <li>Growth-ready structure</li>
+                  </ul>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="services" class="section-wrap px-5 py-12 md:px-8 md:py-16">
+          <div class="services-shell mx-auto max-w-7xl">
+            <div class="services-intro gap-8 lg:grid lg:grid-cols-[0.95fr_1.05fr] lg:items-end">
+              <div class="section-heading max-w-3xl">
+                <p class="section-kicker">Our Services</p>
+                <h2 class="section-title">Services designed to make operations sharper, calmer, and easier to scale.</h2>
+                <p class="services-copy mt-5 max-w-2xl text-base leading-7">
+                  We help teams turn messy workflows into clear systems with better visibility,
+                  stronger delivery, and more polished internal and client-facing experiences.
+                </p>
+              </div>
+              <div class="services-highlight">
+                <div class="service-badge">
+                  <span>Strategy</span>
+                  <p>Map the right operating model before tools and automation are applied.</p>
+                </div>
+                <div class="service-badge">
+                  <span>Execution</span>
+                  <p>Build systems that support real teams, real workflows, and real growth.</p>
+                </div>
+              </div>
+            </div>
+            <div class="services-grid mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+              <article class="service-card">
+                <div class="service-visual">
+                  <img
+                    src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&fm=jpg&q=80&w=1200"
+                    alt="Workflow planning session with notes and diagrams"
+                    loading="lazy"
+                  />
+                </div>
+                <span class="service-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M5 8.25 12 4.75l7 3.5-7 3.5-7-3.5Z" />
+                    <path d="M5 12 12 15.5 19 12" />
+                    <path d="M5 15.75 12 19.25l7-3.5" />
+                  </svg>
+                </span>
+                <h3>Workflow Design</h3>
+                <p>Reshape processes so teams move with more clarity and less operational drag.</p>
+                <ul class="service-points">
+                  <li>Process mapping</li>
+                  <li>Handoff design</li>
+                </ul>
+              </article>
+              <article class="service-card">
+                <div class="service-visual">
+                  <img
+                    src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&fm=jpg&q=80&w=1200"
+                    alt="Analytics dashboard and reporting screens"
+                    loading="lazy"
+                  />
+                </div>
+                <span class="service-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M6 18V11.5" />
+                    <path d="M12 18V7.5" />
+                    <path d="M18 18V4.75" />
+                    <path d="M4.75 18.25h14.5" />
+                  </svg>
+                </span>
+                <h3>Visibility Systems</h3>
+                <p>Turn reporting chaos into dashboards and rhythms that people can actually use.</p>
+                <ul class="service-points">
+                  <li>Reporting layers</li>
+                  <li>Decision visibility</li>
+                </ul>
+              </article>
+              <article class="service-card">
+                <div class="service-visual">
+                  <img
+                    src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&fm=jpg&q=80&w=1200"
+                    alt="Team monitoring automated workflows from laptops"
+                    loading="lazy"
+                  />
+                </div>
+                <span class="service-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M5.5 12.5 9.5 16.5 18.5 7.5" />
+                    <path d="M12 3.75 19.25 6.75v5.5c0 4.2-2.5 6.95-7.25 8-4.75-1.05-7.25-3.8-7.25-8v-5.5L12 3.75Z" />
+                  </svg>
+                </span>
+                <h3>Automation Support</h3>
+                <p>Use automation where it adds real speed without making the system harder to trust.</p>
+                <ul class="service-points">
+                  <li>Task automation</li>
+                  <li>Operational safeguards</li>
+                </ul>
+              </article>
+              <article class="service-card">
+                <div class="service-visual">
+                  <img
+                    src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&fm=jpg&q=80&w=1200"
+                    alt="Polished workspace designed for client meetings"
+                    loading="lazy"
+                  />
+                </div>
+                <span class="service-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M4.75 12h14.5" />
+                    <path d="M12 4.75 19.25 12 12 19.25 4.75 12 12 4.75Z" />
+                  </svg>
+                </span>
+                <h3>Experience Polish</h3>
+                <p>Bring structure, language, and visual quality together so the system feels premium.</p>
+                <ul class="service-points">
+                  <li>UX refinement</li>
+                  <li>Client-facing polish</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="clients" class="section-wrap px-5 py-12 md:px-8 md:py-16">
+          <div class="mx-auto max-w-7xl">
+            <div class="section-heading">
+              <p class="section-kicker">Clients</p>
+              <h2 class="section-title">Trusted by ambitious operators building the next standard.</h2>
+            </div>
+              <div class="clients-strip mt-8">
+                <div class="clients-track">
+                  <div class="client-logo">
+                    <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/google.svg" alt="Google logo" />
+                    <span>Google</span>
+                  </div>
+                  <div class="client-logo">
+                    <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/microsoft.svg" alt="Microsoft logo" />
+                    <span>Microsoft</span>
+                  </div>
+                  <div class="client-logo">
+                    <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/amazon.svg" alt="Amazon logo" />
+                    <span>Amazon</span>
+                  </div>
+                  <div class="client-logo">
+                    <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/adobe.svg" alt="Adobe logo" />
+                    <span>Adobe</span>
+                  </div>
+                  <div class="client-logo">
+                    <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/spotify.svg" alt="Spotify logo" />
+                    <span>Spotify</span>
+                  </div>
+                  <div class="client-logo">
+                    <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/apple.svg" alt="Apple logo" />
+                    <span>Apple</span>
+                  </div>
+                  <div class="client-logo">
+                    <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/google.svg" alt="Google logo" />
+                    <span>Google</span>
+                  </div>
+                  <div class="client-logo">
+                    <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/microsoft.svg" alt="Microsoft logo" />
+                    <span>Microsoft</span>
+                  </div>
+                  <div class="client-logo">
+                    <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/amazon.svg" alt="Amazon logo" />
+                    <span>Amazon</span>
+                  </div>
+                  <div class="client-logo">
+                    <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/adobe.svg" alt="Adobe logo" />
+                    <span>Adobe</span>
+                  </div>
+                  <div class="client-logo">
+                    <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/spotify.svg" alt="Spotify logo" />
+                    <span>Spotify</span>
+                  </div>
+                  <div class="client-logo">
+                    <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/apple.svg" alt="Apple logo" />
+                    <span>Apple</span>
+                  </div>
+                </div>
+              </div>
+          </div>
+        </section>
+
+        <section id="case-studies" class="section-wrap px-5 py-12 md:px-8 md:py-16">
+          <div class="mx-auto max-w-7xl">
+            <div class="section-heading">
+              <p class="section-kicker">Case Studies</p>
+              <h2 class="section-title">Proof that beautiful systems can also drive serious outcomes.</h2>
+            </div>
+            <div class="mt-8 grid gap-5 lg:grid-cols-2">
+              <article class="case-card">
+                <img
+                  class="case-image"
+                  src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&fm=jpg&q=80&w=1200"
+                  alt="Team collaborating around a laptop during launch planning"
+                />
+                <div class="case-top">
+                  <span class="case-tag">Launch Operations</span>
+                  <span class="case-number">01</span>
+                </div>
+                <h3>Northwave cut launch chaos and shipped with full team alignment.</h3>
+                <p>
+                  QuickOps redesigned their operational handoffs, added automated visibility, and
+                  built a clearer command layer for launches across product and revenue teams.
+                </p>
+                <ul class="case-metrics">
+                  <li>31% faster launch preparation</li>
+                  <li>52% fewer status escalations</li>
+                  <li>Unified reporting in one command flow</li>
+                </ul>
+              </article>
+              <article class="case-card alt">
+                <img
+                  class="case-image"
+                  src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&fm=jpg&q=80&w=1200"
+                  alt="Team reviewing client delivery progress in a bright office"
+                />
+                <div class="case-top">
+                  <span class="case-tag">Client Delivery</span>
+                  <span class="case-number">02</span>
+                </div>
+                <h3>HarborStack transformed service delivery into a polished operating engine.</h3>
+                <p>
+                  We gave them a motion-rich client ops experience, cleaner internal workflows, and
+                  better visibility from kickoff to completion across every account.
+                </p>
+                <ul class="case-metrics">
+                  <li>2.4x improvement in response confidence</li>
+                  <li>40% increase in cross-functional clarity</li>
+                  <li>Client experience elevated across each touchpoint</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="testimonials" class="section-wrap px-5 py-12 md:px-8 md:py-16">
+          <div class="mx-auto max-w-7xl">
+            <div class="section-heading">
+              <p class="section-kicker">Testimonials</p>
+              <h2 class="section-title">Teams feel the difference almost immediately.</h2>
+              <p class="testimonials-copy mt-5 max-w-2xl text-base leading-7">
+                Operators rely on QuickOps when they need calmer workflows, sharper visibility, and
+                a more confident day-to-day operating rhythm.
+              </p>
+            </div>
+            <div class="testimonials-stage mt-8">
+            <div class="testimonials-slider">
+              <div class="testimonials-track">
+                <article class="glass-card testimonial-card testimonial-slide">
+                  <div class="testimonial-rating" aria-label="5 out of 5 stars">★★★★★</div>
+                  <div class="testimonial-media">
+                    <img
+                      class="testimonial-avatar"
+                      src="https://i.pravatar.cc/160?img=47"
+                      alt="Demo portrait of Ava Reynolds"
+                      loading="lazy"
+                    />
+                    <div>
+                      <h3 class="name">Ava Reynolds</h3>
+                      <p class="role">COO, Lumen Forge</p>
+                    </div>
+                  </div>
+                  <p class="quote-mark" aria-hidden="true">“</p>
+                  <p class="quote">
+                    "QuickOps transformed our operations into something clear, calm, and genuinely energizing for the whole team."
+                  </p>
+                  <p class="testimonial-tag">Operations clarity</p>
+                </article>
+                <article class="glass-card testimonial-card testimonial-slide">
+                  <div class="testimonial-rating" aria-label="5 out of 5 stars">★★★★★</div>
+                  <div class="testimonial-media">
+                    <img
+                      class="testimonial-avatar"
+                      src="https://i.pravatar.cc/160?img=12"
+                      alt="Demo portrait of Noah Bennett"
+                      loading="lazy"
+                    />
+                    <div>
+                      <h3 class="name">Noah Bennett</h3>
+                      <p class="role">VP Operations, Northwave</p>
+                    </div>
+                  </div>
+                  <p class="quote-mark" aria-hidden="true">“</p>
+                  <p class="quote">
+                    "What used to feel scattered now feels intentional. Our teams see priorities faster and move with more confidence."
+                  </p>
+                  <p class="testimonial-tag">Team alignment</p>
+                </article>
+                <article class="glass-card testimonial-card testimonial-slide">
+                  <div class="testimonial-rating" aria-label="5 out of 5 stars">★★★★★</div>
+                  <div class="testimonial-media">
+                    <img
+                      class="testimonial-avatar"
+                      src="https://i.pravatar.cc/160?img=32"
+                      alt="Demo portrait of Mila Chen"
+                      loading="lazy"
+                    />
+                    <div>
+                      <h3 class="name">Mila Chen</h3>
+                      <p class="role">Founder, HarborStack</p>
+                    </div>
+                  </div>
+                  <p class="quote-mark" aria-hidden="true">“</p>
+                  <p class="quote">
+                    "The visibility and structure changed everything. We stopped reacting to chaos and started leading with control."
+                  </p>
+                  <p class="testimonial-tag">Better control</p>
+                </article>
+              </div>
+            </div>
+            <div class="testimonials-controls" aria-label="Testimonial slider controls">
+              <button type="button" class="testimonial-dot is-active" data-slide="0" aria-label="Go to testimonial 1"></button>
+              <button type="button" class="testimonial-dot" data-slide="1" aria-label="Go to testimonial 2"></button>
+              <button type="button" class="testimonial-dot" data-slide="2" aria-label="Go to testimonial 3"></button>
+            </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer id="footer" class="px-5 pb-10 pt-16 md:px-8 md:pt-24">
+        <div class="footer-shell mx-auto max-w-7xl rounded-[2rem] p-8 backdrop-blur-xl md:p-12">
+          <div class="footer-top grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
+            <div class="footer-intro">
+              <div class="footer-brand-lockup">
+                <img
+                  src="./assets/quickops-logo.png"
+                  alt="QuickOps logo"
+                  class="footer-logo"
+                />
+                <span class="footer-brand-tag">Operations that move with confidence</span>
+              </div>
+              <p class="section-kicker">Footer</p>
+              <h2 class="section-title max-w-3xl">
+                Build the kind of operational experience people remember.
+              </h2>
+              <p class="footer-copy mt-5 max-w-2xl text-base leading-7">
+                QuickOps creates confident, high-signal systems for teams that are scaling fast and
+                refuse to look generic while doing it.
+              </p>
+              <div class="footer-pills mt-6">
+                <span class="footer-pill">Faster visibility</span>
+                <span class="footer-pill">Cleaner workflows</span>
+                <span class="footer-pill">Premium delivery</span>
+              </div>
+            </div>
+            <div class="footer-side">
+              <div class="footer-card-grid">
+                <div class="footer-mini-card">
+                  <span class="footer-mini-label">Built for</span>
+                  <strong>Scaling teams</strong>
+                  <p>Structure, visibility, and polish for fast-moving operators.</p>
+                </div>
+                <div class="footer-mini-card">
+                  <span class="footer-mini-label">Focus</span>
+                  <strong>Execution clarity</strong>
+                  <p>Less noise, stronger handoffs, and cleaner day-to-day momentum.</p>
+                </div>
+              </div>
+              <a
+                href="#hero"
+                class="footer-cta magnetic inline-flex items-center justify-center rounded-full px-8 py-4 text-sm font-bold uppercase tracking-[0.2em]"
+              >
+                Back to top
+              </a>
+            </div>
+          </div>
+          <div class="footer-meta mt-12 flex flex-col gap-5 pt-6 text-sm lg:flex-row lg:items-end lg:justify-between">
+            <div class="footer-meta-copy">
+              <p class="footer-note">QuickOps. Designed to move with precision.</p>
+              <p class="footer-subnote">Collecting data. Delivering confidence.</p>
+            </div>
+            <div class="footer-links flex gap-5">
+              <a class="nav-link" href="#hero">Overview</a>
+              <a class="nav-link" href="#clients">Partners</a>
+              <a class="nav-link" href="#case-studies">Results</a>
+              <a class="nav-link" href="#testimonials">Voices</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="./script.js"></script>
+  </body>
+</html>
+
+
